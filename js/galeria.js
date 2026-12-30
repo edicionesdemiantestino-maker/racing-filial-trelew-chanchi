@@ -27,17 +27,46 @@
     throw Error('Archivo no reconocido');
   }
 
+  const movil = matchMedia('(max-width:820px)');
+  const pagina = crear('div','paginador');
+  pagina.hidden = true;
+  pagina.innerHTML = '<button type="button">Anterior</button><span aria-live="polite"></span><button type="button">Siguiente</button>';
+  const controles = pagina.querySelectorAll('button');
+  const lote = 6;
+  let numero = 0;
   function filtrar() {
-    let cantidad = 0;
-    for (const item of grilla.children) {
-      const visible = filtro === 'todos' || filtro === (item.dataset.seccion || item.dataset.cat) ||
-        (['viajes','estadio','hinchada'].includes(filtro) && filtro === item.dataset.cat) ||
-        (filtro === 'videos' && item.classList.contains('gi-video'));
-      item.hidden = !visible;
-      if (!visible) item.querySelector('video')?.pause();
-      else cantidad++;
+    const matches = Array.from(grilla.children).filter(item =>
+      filtro === 'todos' || filtro === (item.dataset.seccion || item.dataset.cat) ||
+      (['viajes','estadio','hinchada'].includes(filtro) && filtro === item.dataset.cat) ||
+      (filtro === 'videos' && item.classList.contains('gi-video')));
+    const total = Math.ceil(matches.length / lote);
+    if (!enlazada && location.hash.startsWith('#foto-')) {
+      const posicion = matches.findIndex(item=>'#'+item.id===location.hash);
+      if (posicion>=0) numero = Math.floor(posicion/lote);
     }
-    estado.textContent = cantidad + (cantidad === 1 ? ' publicación' : ' publicaciones');
+    numero = Math.max(0,Math.min(numero,total-1));
+    const visibles = new Set(movil.matches ? matches.slice(numero*lote,(numero+1)*lote) : matches);
+    for (const item of grilla.children) {
+      item.hidden = !visibles.has(item);
+      if (item.hidden) item.querySelector('video')?.pause();
+    }
+    pagina.hidden = !movil.matches || total<2;
+    controles[0].disabled = numero===0;
+    controles[1].disabled = numero>=total-1;
+    pagina.querySelector('span').textContent = (numero+1)+' de '+total;
+    estado.textContent = matches.length + (matches.length === 1 ? ' publicación' : ' publicaciones');
+  }
+
+  if (grilla) {
+    document.body.classList.add('archivo-movil');
+    grilla.after(pagina);
+    movil.addEventListener('change',filtrar);
+    controles.forEach((boton,i)=>boton.onclick=()=>{
+      enlazada = true;
+      numero += i===0 ? -1 : 1;
+      filtrar();
+      estado.scrollIntoView({block:'start',behavior:'instant'});
+    });
   }
 
   function prepararFoto(item,src) {
@@ -73,6 +102,8 @@
     filtros.forEach(boton=>boton.addEventListener('click',()=>{
       filtros.forEach(f=>f.setAttribute('aria-pressed',String(f===boton)));
       filtro = boton.dataset.filtro;
+      numero = 0;
+      enlazada = true;
       filtrar();
     }));
     filtrar();

@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://widgetcdn.spotify.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/movil.css">
 <link rel="icon" href="assets/marca/escudo-racing-oficial.svg" type="image/svg+xml">
 </head>
 <body>
@@ -110,6 +111,19 @@
     </div>
   </div>
 </section>
+
+<div id="movil-indice" class="solo-movil">
+  <div class="movil-titulo"><strong>Explorá la filial</strong><span>Deslizá o tocá →</span></div>
+  <div class="movil-grid">
+    <a href="#viajes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17V6Q5 3 12 3T19 6V17H5ZM5 11H19M7 17V20M17 17V20M8 14H9M15 14H16"/></svg>Viajes</a>
+    <a href="#estadisticas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5H20V21H4ZM4 10H20M8 3V7M16 3V7M8 14H10M14 14H16M8 17H10"/></svg>Fixture y tabla</a>
+    <a href="#socios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5H22V19H2ZM14 10H19M14 14H18M5 16Q8 12 11 16M10 10A2 2 0 1 1 6 10A2 2 0 0 1 10 10"/></svg>Socios</a>
+    <a href="#galeria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3ZM3 17L9 11L14 16L17 13L21 17M17 8A1.4 1.4 0 1 1 14.2 8A1.4 1.4 0 1 1 17 8"/></svg>Galería</a>
+    <a href="#noticias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20H19Q21 20 21 18V7H17M17 17V3H3V18Q3 20 5 20ZM7 8H13M7 12H13M7 16H11"/></svg>Noticias</a>
+    <a href="#contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4H20V17H10L4 21ZM8 9H16M8 12H13"/></svg>Contacto</a>
+  </div>
+  <a class="movil-app" data-same-tab href="https://viaje-filial-chanchi-estevez.vercel.app">Abrir la app de la filial <span aria-hidden="true">↗</span></a>
+</div>
 
 <div class="band">
   <div class="band-in">
@@ -545,7 +559,7 @@
   </div>
 </section>
 
-<div class="loca">
+<div class="loca" id="tienda">
   <div class="loca-kick">Tienda Oficial · Racing Club de Avellaneda</div>
   <h2 class="loca-h2">Lo'<span>cademia</span></h2>
   <p class="loca-desc">Camisetas, indumentaria y merchandising oficial de Racing. Delivery a toda la Patagonia.</p>
@@ -620,6 +634,7 @@
     <p class="fab-spotify-foot"><a href="https://open.spotify.com/track/7BL9XEEf5cRl0L0jgcjIXF" target="_blank" rel="noopener noreferrer">Abrir tema en Spotify · app</a> <span class="fab-spotify-foot-sep">·</span> <span class="fab-spotify-foot-note">Saltar tema / siguiente: desde la app</span></p>
   </div>
   <div class="fab-actions fab-actions-stack">
+    <a class="solo-movil volver-inicio" href="#inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11L12 3L21 11V21H15V14H9V21H3Z"/></svg>Inicio</a>
     <button type="button" class="fab-music" id="fab-spotify-toggle" aria-expanded="false" aria-controls="fab-spotify-panel" title="Abrir Spotify en la página · volvé a pulsar para cerrar y frenar audio" aria-label="Abrir o cerrar reproductor Spotify (al cerrar se detiene el audio)">
       <svg class="fab-music-ico-note" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
     </button>
@@ -656,6 +671,7 @@
 
 
 <script src="js/site.js" defer></script>
+<script src="js/movil.js" defer></script>
 <script defer src="js/galeria.js"></script>
 </body>
 <script defer src="/_vercel/insights/script.js"></script>
