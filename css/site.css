@@ -4166,3 +4166,9 @@ footer {
 #cerrar-foto{display:block;margin:0 0 8px auto;min-height:44px;padding:.5rem 1rem;border-radius:22px;background:#bfeaff;color:#061b31;font-weight:700;cursor:pointer}
 body:has(#visor-foto[open]){overflow:hidden}
 @media(max-width:540px){#gal .gi:not(.gi-video){aspect-ratio:1.15} .foto-destacada{aspect-ratio:1/1}}
+
+#avisos-filial { scroll-margin-top:100px; }
+#agenda-viajes[hidden], #consulta-viajes[hidden] { display:none; }
+#agenda-viajes .vcard { min-width:0; overflow-wrap:anywhere; border-radius:16px; }
+#agenda-viajes a { display:inline-flex; min-height:44px; align-items:center; text-decoration:underline; font-weight:700; }
+#agenda-viajes a { margin-right:1.2rem; } #viajes .viajes-cta-band[hidden] { display:none; }
