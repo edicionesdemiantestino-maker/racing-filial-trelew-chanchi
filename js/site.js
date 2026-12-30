@@ -17,8 +17,22 @@
   var nav = document.getElementById('site-nav')
   var toggle = document.getElementById('nav-toggle')
   if (nav && toggle) {
+    function ajustarMenu() {
+      if (!nav.classList.contains('nav-open')) return
+      var alto = window.innerHeight - nav.getBoundingClientRect().bottom - 8
+      nav.style.setProperty('--espacio-menu', Math.max(96, alto) + 'px')
+    }
+    window.addEventListener('resize', ajustarMenu)
+    window.addEventListener('scroll', ajustarMenu, { passive: true })
+    nav.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('nav-open')) {
+        toggle.click()
+        toggle.focus()
+      }
+    })
     toggle.addEventListener('click', function () {
       var open = nav.classList.toggle('nav-open')
+      ajustarMenu()
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false')
       toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú')
     })
