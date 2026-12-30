@@ -47,7 +47,10 @@
     boton.setAttribute('aria-label','Ampliar ' + img.alt);
     boton.addEventListener('click',()=>{
       const foto = visor.querySelector('img');
-      foto.onerror = item.dataset.vista ? () => { foto.onerror = null; foto.src = src; } : null;
+      foto.onerror = item.dataset.vista ? () => {
+        foto.onerror = null;
+        if (visor.open) foto.src = src;
+      } : null;
       foto.src = item.dataset.vista || src;
       foto.alt = img.alt;
       document.getElementById('nombre-foto').textContent = img.alt;
@@ -62,7 +65,11 @@
       if (item.querySelector('img')) prepararFoto(item,item.dataset.foto || item.querySelector('.gi-dl').href);
     }
     document.getElementById('cerrar-foto').onclick = ()=>visor.close();
-    visor.onclose = ()=>visor.querySelector('img').removeAttribute('src');
+    visor.onclose = ()=>{
+      const foto = visor.querySelector('img');
+      foto.onerror = null;
+      foto.removeAttribute('src');
+    };
     filtros.forEach(boton=>boton.addEventListener('click',()=>{
       filtros.forEach(f=>f.setAttribute('aria-pressed',String(f===boton)));
       filtro = boton.dataset.filtro;
@@ -121,8 +128,12 @@
     return a;
   }
 
+  function viendoContenido() {
+    return visor?.open || Array.from(grilla?.querySelectorAll('video') || []).some(v => !v.paused);
+  }
+
   async function cargar() {
-    if (cargando || document.hidden || visor?.open) return;
+    if (cargando || document.hidden || viendoContenido()) return;
     cargando = true;
     const control = new AbortController();
     const limite = setTimeout(()=>control.abort(),10000);
@@ -132,7 +143,7 @@
       if (!res.ok) throw Error();
       const lista = await res.json();
       const firma = JSON.stringify(lista);
-      if (firma === anterior || visor?.open) return;
+      if (firma === anterior || viendoContenido()) return;
       if (portada) portada.replaceChildren(...lista.map(destacada));
       else {
         const items = lista.map(tarjeta);
