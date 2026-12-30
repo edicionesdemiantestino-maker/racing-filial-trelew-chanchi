@@ -20,12 +20,14 @@
     toggle.addEventListener('click', function () {
       var open = nav.classList.toggle('nav-open')
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false')
+      toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú')
     })
     nav.querySelectorAll('.nav-menu a').forEach(function (a) {
       a.addEventListener('click', function () {
-        if (window.matchMedia('(max-width:960px)').matches) {
+        if (nav.classList.contains('nav-open')) {
           nav.classList.remove('nav-open')
           toggle.setAttribute('aria-expanded', 'false')
+          toggle.setAttribute('aria-label', 'Abrir menú')
         }
       })
     })
