@@ -65,7 +65,6 @@
   .en-movil #fab-dock .fab-actions {display:flex;align-items:center;justify-content:space-evenly;flex-direction:row;gap:8px;background:#061e36;padding:6px 10px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #529bca}
   .en-movil #fab-dock .fab-actions>a,.en-movil #fab-dock .fab-actions button,.en-movil #fab-dock .fab-pass {width:44px;height:44px;box-shadow:none}
   .en-movil #fab-dock .volver-inicio {display:grid;place-items:center;color:white;font-size:.75rem;line-height:1.2;font-weight:700;text-decoration:none}
-  .en-movil #fab-spotify-panel:not([hidden]) {bottom:calc(68px + env(safe-area-inset-bottom))}
   .en-movil.modo-academico .movil-barra {background:#115179}
   .en-movil.modo-academico {background:white}
   .en-movil.modo-academico .movil-grid a {background:#e7f6ff}

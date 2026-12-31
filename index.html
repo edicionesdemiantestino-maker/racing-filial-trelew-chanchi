@@ -10,12 +10,9 @@
 <meta name="theme-color" content="#061F3A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="dns-prefetch" href="https://open.spotify.com">
 <link rel="dns-prefetch" href="https://pass.racingclub.com.ar">
 <link rel="preconnect" href="https://www.racingclub.com.ar" crossorigin>
 <link rel="dns-prefetch" href="https://www.racingclub.com.ar">
-<link rel="preconnect" href="https://i.scdn.co" crossorigin>
-<link rel="preconnect" href="https://widgetcdn.spotify.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/movil.css">
@@ -615,27 +612,24 @@
 </footer>
 
 <div class="fab-dock" id="fab-dock">
-  <div id="fab-spotify-backdrop" class="fab-spotify-backdrop" hidden aria-hidden="true"></div>
-  <div id="fab-spotify-panel" class="fab-spotify-panel" hidden>
-    <div class="fab-spotify-toolbar">
-      <span class="fab-spotify-title">Cantos · Spotify</span>
-      <button type="button" class="fab-spotify-close" id="fab-spotify-close" aria-label="Cerrar y detener reproducción">×</button>
+  <dialog id="cantos" aria-labelledby="titulo-cantos">
+    <div class="cantos-cabeza">
+      <img src="assets/optimizado/filial.webp" width="46" height="46" alt="">
+      <div><small>FILIAL TRELEW</small><h2 id="titulo-cantos">Cantos de la hinchada</h2></div>
+      <button type="button" aria-label="Cerrar y detener la música" id="cerrar-cantos" autofocus>×</button>
     </div>
-    <p class="fab-spotify-hint">Cuando cerrás acá el audio se detiene para que podás seguir usando la página con comodidad.</p>
-    <iframe
-      id="fab-spotify-iframe"
-      title="Spotify · canto de la hinchada (embed)"
-      data-src="https://open.spotify.com/embed/track/7BL9XEEf5cRl0L0jgcjIXF?utm_source=generator&theme=0"
-      width="100%"
-      height="152"
-      style="border:0;border-radius:12px;display:block;max-width:100%"
-      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-      referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    <p class="fab-spotify-foot"><a href="https://open.spotify.com/track/7BL9XEEf5cRl0L0jgcjIXF" target="_blank" rel="noopener noreferrer">Abrir tema en Spotify · app</a> <span class="fab-spotify-foot-sep">·</span> <span class="fab-spotify-foot-note">Saltar tema / siguiente: desde la app</span></p>
-  </div>
+    <audio controls preload="none" aria-label="Reproductor de la filial"></audio>
+    <div class="cantos-lista" role="group" aria-label="Elegir canto">
+      <button type="button" data-pista="Audio.mp3">Canto 1 <span>0:25</span></button>
+      <button type="button" data-pista="Audio1.mp3">Canto 2 <span>0:16</span></button>
+      <button type="button" data-pista="Audio2.mp3">Canto 3 <span>0:47</span></button>
+      <button type="button" data-pista="Audio3.mp3">Canto 4 <span>2:01</span></button>
+    </div>
+    <p role="status" aria-live="polite">Al cerrar el reproductor se detiene la música.</p>
+  </dialog>
   <div class="fab-actions fab-actions-stack">
     <a class="solo-movil volver-inicio" href="#inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11L12 3L21 11V21H15V14H9V21H3Z"/></svg>Inicio</a>
-    <button type="button" class="fab-music" id="fab-spotify-toggle" aria-expanded="false" aria-controls="fab-spotify-panel" title="Abrir Spotify en la página · volvé a pulsar para cerrar y frenar audio" aria-label="Abrir o cerrar reproductor Spotify (al cerrar se detiene el audio)">
+    <button type="button" class="fab-music" id="abrir-cantos" aria-haspopup="dialog" aria-expanded="false" aria-controls="cantos" title="Reproducir cantos de la filial" aria-label="Reproducir cantos de la filial">
       <svg class="fab-music-ico-note" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
     </button>
     <div class="fab-pass-wrap">

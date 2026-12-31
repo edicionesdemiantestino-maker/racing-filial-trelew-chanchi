@@ -58,99 +58,61 @@
     input.value = ''
   }
 
-  var dock = document.getElementById('fab-dock')
-  var spotifyBackdrop = document.getElementById('fab-spotify-backdrop')
-  var spotifyPanel = document.getElementById('fab-spotify-panel')
-  var spotifyIframe = document.getElementById('fab-spotify-iframe')
-  var spotifyToggle = document.getElementById('fab-spotify-toggle')
-  var spotifyCloseBtn = document.getElementById('fab-spotify-close')
+  const abrirCantos = document.getElementById('abrir-cantos')
+  const cantos = document.getElementById('cantos')
+  if (cantos && abrirCantos) {
+    const audio = cantos.querySelector('audio')
+    const pistas = Array.from(cantos.querySelectorAll('[data-pista]'))
+    const estado = cantos.querySelector('[role=status]')
+    let actual = 0
+    let sesion = 0
 
-  function isFabSpotifyWide() {
-    return window.matchMedia('(max-width: 960px)').matches
-  }
-
-  function spotifyBackdropSync() {
-    if (!spotifyBackdrop) return
-    if (!spotifyPanel || spotifyPanel.hasAttribute('hidden')) {
-      spotifyBackdrop.hidden = true
-      spotifyBackdrop.setAttribute('aria-hidden', 'true')
-    } else {
-      spotifyBackdrop.hidden = false
-      spotifyBackdrop.setAttribute('aria-hidden', 'false')
+    function errorDeAudio() {
+      estado.textContent = 'No se pudo reproducir. Revisá tu conexión o elegí otra pista.'
     }
-  }
 
-  function spotifyToggleUi(open) {
-    if (!spotifyToggle) return
-    spotifyToggle.setAttribute('aria-expanded', open ? 'true' : 'false')
-    if (open) spotifyToggle.classList.add('is-on')
-    else spotifyToggle.classList.remove('is-on')
-    if (dock) {
-      if (open) dock.classList.add('fab-dock--spotify-open')
-      else dock.classList.remove('fab-dock--spotify-open')
+    function reproducir(indice) {
+      if (!cantos.open) return
+      const intento = ++sesion
+      actual = indice
+      pistas.forEach((boton, i) => boton.setAttribute('aria-pressed', String(i === actual)))
+      audio.setAttribute('aria-label', 'Canto ' + (actual + 1) + ' de la hinchada')
+      audio.src = 'assets/cantos/' + pistas[actual].dataset.pista
+      audio.play().catch(() => {
+        if (intento === sesion && cantos.open) errorDeAudio()
+      })
     }
-    if (isFabSpotifyWide()) {
-      document.body.style.overflow = open ? 'hidden' : ''
-    }
-  }
 
-  /** Cierra Spotify: iframe sin src = se corta reproducción; panel y backdrop fuera del flujo. */
-  function fabSpotifyClose() {
-    if (!spotifyIframe || !spotifyPanel) return
-    spotifyIframe.removeAttribute('src')
-    spotifyPanel.hidden = true
-    spotifyPanel.setAttribute('hidden', '')
-    spotifyBackdropSync()
-    spotifyToggleUi(false)
-    document.body.style.overflow = ''
-  }
-
-  function fabSpotifyOpen() {
-    if (!spotifyPanel || !spotifyIframe) return
-    var u = spotifyIframe.getAttribute('data-src')
-    if (u) spotifyIframe.setAttribute('src', u)
-    spotifyPanel.hidden = false
-    spotifyPanel.removeAttribute('hidden')
-    spotifyBackdropSync()
-    spotifyToggleUi(true)
-    if (isFabSpotifyWide()) {
-      document.body.style.overflow = 'hidden'
-    }
-  }
-
-  /** Primer clic: abre embed. Segundo clic (mismo botón): cierra y frena por completo. */
-  function fabSpotifyToggle() {
-    if (!spotifyPanel) return
-    if (spotifyPanel.hasAttribute('hidden')) fabSpotifyOpen()
-    else fabSpotifyClose()
-  }
-
-  if (spotifyToggle && spotifyPanel) {
-    spotifyToggle.addEventListener('click', function (ev) {
-      ev.stopPropagation()
-      fabSpotifyToggle()
+    audio.volume = 0.5
+    audio.addEventListener('playing', () => {
+      estado.textContent = 'Al cerrar el reproductor se detiene la música.'
     })
-  }
-
-  if (spotifyCloseBtn) {
-    spotifyCloseBtn.addEventListener('click', function (ev) {
-      ev.stopPropagation()
-      fabSpotifyClose()
+    audio.addEventListener('ended', () => reproducir((actual + 1) % pistas.length))
+    audio.addEventListener('error', () => { if (cantos.open) errorDeAudio() })
+    pistas.forEach((boton, i) => boton.addEventListener('click', () => reproducir(i)))
+    abrirCantos.addEventListener('click', () => {
+      cantos.showModal()
+      abrirCantos.setAttribute('aria-expanded', 'true')
+      reproducir(actual)
     })
-  }
-
-  if (spotifyBackdrop) {
-    spotifyBackdrop.addEventListener('click', fabSpotifyClose)
-  }
-
-  document.addEventListener('keydown', function (ev) {
-    if (ev.key !== 'Escape' && ev.key !== 'Esc') return
-    if (!spotifyPanel || spotifyPanel.hasAttribute('hidden')) return
-    fabSpotifyClose()
-  })
-
-  if (spotifyPanel && spotifyPanel.hasAttribute('hidden')) {
-    fabSpotifyClose()
+    function cerrar() {
+      if (cantos.open) cantos.close()
+    }
+    document.getElementById('cerrar-cantos').addEventListener('click', cerrar)
+    cantos.addEventListener('click', e => {
+      if (e.target !== cantos) return
+      const caja = cantos.getBoundingClientRect()
+      if (e.clientX < caja.left || e.clientX > caja.right || e.clientY < caja.top || e.clientY > caja.bottom) cerrar()
+    })
+    cantos.addEventListener('close', () => {
+      if (cantos.open) return
+      ++sesion
+      audio.pause()
+      audio.removeAttribute('src')
+      audio.load()
+      abrirCantos.setAttribute('aria-expanded', 'false')
+    })
+    window.addEventListener('pagehide', cerrar)
   }
 
   function externalLinksOpenNewTab() {
